@@ -1,0 +1,6 @@
+==== simulation result abstrat ====
+run strategy : Zigzag
+total counts : 112
+total remove distance : 330 格
+final coordinates : (27, 27)
+without arrival exit: yes

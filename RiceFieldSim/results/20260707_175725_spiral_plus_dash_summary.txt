@@ -1,0 +1,6 @@
+==== simulation result abstrat ====
+run strategy : spiral + dash
+total counts : 116
+total remove distance : 346.8 格
+final coordinates : (27, 27)
+without arrival exit: yes

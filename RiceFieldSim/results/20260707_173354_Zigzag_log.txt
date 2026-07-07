@@ -1,0 +1,115 @@
+走法：Zigzag
+時間：20260707_173354
+========================================
+step    1 | coordinates ( 3,  0) | accumulate distance 3 grid
+step    2 | coordinates ( 6,  0) | accumulate distance 6 grid
+step    3 | coordinates ( 9,  0) | accumulate distance 9 grid
+step    4 | coordinates (12,  0) | accumulate distance 12 grid
+step    5 | coordinates (15,  0) | accumulate distance 15 grid
+step    6 | coordinates (18,  0) | accumulate distance 18 grid
+step    7 | coordinates (21,  0) | accumulate distance 21 grid
+step    8 | coordinates (24,  0) | accumulate distance 24 grid
+step    9 | coordinates (27,  0) | accumulate distance 27 grid
+step   10 | coordinates (27,  3) | accumulate distance 30 grid
+step   11 | coordinates (24,  3) | accumulate distance 33 grid
+step   12 | coordinates (21,  3) | accumulate distance 36 grid
+step   13 | coordinates (18,  3) | accumulate distance 39 grid
+step   14 | coordinates (15,  3) | accumulate distance 42 grid
+step   15 | coordinates (12,  3) | accumulate distance 45 grid
+step   16 | coordinates ( 9,  3) | accumulate distance 48 grid
+step   17 | coordinates ( 6,  3) | accumulate distance 51 grid
+step   18 | coordinates ( 3,  3) | accumulate distance 54 grid
+step   19 | coordinates ( 0,  3) | accumulate distance 57 grid
+step   20 | coordinates ( 0,  6) | accumulate distance 60 grid
+step   21 | coordinates ( 3,  6) | accumulate distance 63 grid
+step   22 | coordinates ( 6,  6) | accumulate distance 66 grid
+step   23 | coordinates ( 9,  6) | accumulate distance 69 grid
+step   24 | coordinates (12,  6) | accumulate distance 72 grid
+step   25 | coordinates (15,  6) | accumulate distance 75 grid
+step   26 | coordinates (18,  6) | accumulate distance 78 grid
+step   27 | coordinates (21,  6) | accumulate distance 81 grid
+step   28 | coordinates (24,  6) | accumulate distance 84 grid
+step   29 | coordinates (27,  6) | accumulate distance 87 grid
+step   30 | coordinates (27,  9) | accumulate distance 90 grid
+step   31 | coordinates (24,  9) | accumulate distance 93 grid
+step   32 | coordinates (21,  9) | accumulate distance 96 grid
+step   33 | coordinates (18,  9) | accumulate distance 99 grid
+step   34 | coordinates (15,  9) | accumulate distance 102 grid
+step   35 | coordinates (12,  9) | accumulate distance 105 grid
+step   36 | coordinates ( 9,  9) | accumulate distance 108 grid
+step   37 | coordinates ( 6,  9) | accumulate distance 111 grid
+step   38 | coordinates ( 3,  9) | accumulate distance 114 grid
+step   39 | coordinates ( 0,  9) | accumulate distance 117 grid
+step   40 | coordinates ( 0, 12) | accumulate distance 120 grid
+step   41 | coordinates ( 3, 12) | accumulate distance 123 grid
+step   42 | coordinates ( 6, 12) | accumulate distance 126 grid
+step   43 | coordinates ( 9, 12) | accumulate distance 129 grid
+step   44 | coordinates (12, 12) | accumulate distance 132 grid
+step   45 | coordinates (15, 12) | accumulate distance 135 grid
+step   46 | coordinates (18, 12) | accumulate distance 138 grid
+step   47 | coordinates (21, 12) | accumulate distance 141 grid
+step   48 | coordinates (24, 12) | accumulate distance 144 grid
+step   49 | coordinates (27, 12) | accumulate distance 147 grid
+step   50 | coordinates (27, 15) | accumulate distance 150 grid
+step   51 | coordinates (24, 15) | accumulate distance 153 grid
+step   52 | coordinates (21, 15) | accumulate distance 156 grid
+step   53 | coordinates (18, 15) | accumulate distance 159 grid
+step   54 | coordinates (15, 15) | accumulate distance 162 grid
+step   55 | coordinates (12, 15) | accumulate distance 165 grid
+step   56 | coordinates ( 9, 15) | accumulate distance 168 grid
+step   57 | coordinates ( 6, 15) | accumulate distance 171 grid
+step   58 | coordinates ( 3, 15) | accumulate distance 174 grid
+step   59 | coordinates ( 0, 15) | accumulate distance 177 grid
+step   60 | coordinates ( 0, 18) | accumulate distance 180 grid
+step   61 | coordinates ( 3, 18) | accumulate distance 183 grid
+step   62 | coordinates ( 6, 18) | accumulate distance 186 grid
+step   63 | coordinates ( 9, 18) | accumulate distance 189 grid
+step   64 | coordinates (12, 18) | accumulate distance 192 grid
+step   65 | coordinates (15, 18) | accumulate distance 195 grid
+step   66 | coordinates (18, 18) | accumulate distance 198 grid
+step   67 | coordinates (21, 18) | accumulate distance 201 grid
+step   68 | coordinates (24, 18) | accumulate distance 204 grid
+step   69 | coordinates (27, 18) | accumulate distance 207 grid
+step   70 | coordinates (27, 21) | accumulate distance 210 grid
+step   71 | coordinates (24, 21) | accumulate distance 213 grid
+step   72 | coordinates (21, 21) | accumulate distance 216 grid
+step   73 | coordinates (18, 21) | accumulate distance 219 grid
+step   74 | coordinates (15, 21) | accumulate distance 222 grid
+step   75 | coordinates (12, 21) | accumulate distance 225 grid
+step   76 | coordinates ( 9, 21) | accumulate distance 228 grid
+step   77 | coordinates ( 6, 21) | accumulate distance 231 grid
+step   78 | coordinates ( 3, 21) | accumulate distance 234 grid
+step   79 | coordinates ( 0, 21) | accumulate distance 237 grid
+step   80 | coordinates ( 0, 24) | accumulate distance 240 grid
+step   81 | coordinates ( 3, 24) | accumulate distance 243 grid
+step   82 | coordinates ( 6, 24) | accumulate distance 246 grid
+step   83 | coordinates ( 9, 24) | accumulate distance 249 grid
+step   84 | coordinates (12, 24) | accumulate distance 252 grid
+step   85 | coordinates (15, 24) | accumulate distance 255 grid
+step   86 | coordinates (18, 24) | accumulate distance 258 grid
+step   87 | coordinates (21, 24) | accumulate distance 261 grid
+step   88 | coordinates (24, 24) | accumulate distance 264 grid
+step   89 | coordinates (27, 24) | accumulate distance 267 grid
+step   90 | coordinates (27, 27) | accumulate distance 270 grid
+step   91 | coordinates (24, 27) | accumulate distance 273 grid
+step   92 | coordinates (21, 27) | accumulate distance 276 grid
+step   93 | coordinates (18, 27) | accumulate distance 279 grid
+step   94 | coordinates (15, 27) | accumulate distance 282 grid
+step   95 | coordinates (12, 27) | accumulate distance 285 grid
+step   96 | coordinates ( 9, 27) | accumulate distance 288 grid
+step   97 | coordinates ( 6, 27) | accumulate distance 291 grid
+step   98 | coordinates ( 3, 27) | accumulate distance 294 grid
+step   99 | coordinates ( 0, 27) | accumulate distance 297 grid
+step  100 | coordinates ( 0, 29) | accumulate distance 300 grid
+step  101 | coordinates ( 3, 29) | accumulate distance 303 grid
+step  102 | coordinates ( 6, 29) | accumulate distance 306 grid
+step  103 | coordinates ( 9, 29) | accumulate distance 309 grid
+step  104 | coordinates (12, 29) | accumulate distance 312 grid
+step  105 | coordinates (15, 29) | accumulate distance 315 grid
+step  106 | coordinates (18, 29) | accumulate distance 318 grid
+step  107 | coordinates (21, 29) | accumulate distance 321 grid
+step  108 | coordinates (24, 29) | accumulate distance 324 grid
+step  109 | coordinates (27, 29) | accumulate distance 327 grid
+step  110 | coordinates (27, 29) | accumulate distance 327 grid
+step  111 | coordinates (27, 27) | accumulate distance 330 grid
+step  112 | coordinates (27, 27) | accumulate distance 330 grid
