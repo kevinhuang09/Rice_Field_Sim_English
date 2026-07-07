@@ -1,147 +1,152 @@
-# 🌾 Rice Field Sim（稻田模擬器）
+# 🌾 Rice Field Sim
 
-一個以 **Python + Tkinter** 打造的**網格化路徑規劃模擬器**。畫面上有一台 3×3 的車子從稻田左下角出發，依照可插拔的「走法策略（Strategy）」在網格中移動，最終抵達指定出口。模擬過程會即時視覺化，並自動把每一步的軌跡、結果摘要與**路徑圖片（PNG）**輸出到檔案。
+A **grid-based path planning simulator** built with **Python + Tkinter**. A 3×3 vehicle starts from the bottom-left corner of a rice field and moves through the grid following a pluggable "movement strategy," ultimately reaching a designated exit. The simulation is visualized in real-time, and each step's trajectory, result summary, and **path image (PNG)** are automatically exported to files.
 
-> 專案定位：教學／實驗用的**策略模式（Strategy Pattern）示範**與**路徑演算法沙盒**。你可以輕鬆新增自己的走法，觀察它在稻田中如何移動、走了多少距離、能否成功抵達出口。
-
----
-
-## 📑 目錄
-
-- [專案特色](#-專案特色)
-- [畫面示意](#-畫面示意)
-- [專案結構](#-專案結構)
-- [環境需求與安裝](#-環境需求與安裝)
-- [快速開始](#-快速開始)
-- [核心概念說明](#-核心概念說明)
-- [內建走法策略](#-內建走法策略)
-- [如何自訂新的走法策略](#-如何自訂新的走法策略)
-- [輸出結果說明](#-輸出結果說明)
-- [設定參數說明](#-設定參數說明)
-- [授權](#-授權)
+> **Project Purpose**: An educational/experimental demonstration of the **Strategy Pattern** and a **path algorithm sandbox**. You can easily add your own movement strategies and observe how the vehicle navigates the field, how much distance it travels, and whether it successfully reaches the exit.
 
 ---
 
-## ✨ 專案特色
+## 📑 Table of Contents
 
-- **即時視覺化**：使用 Tkinter Canvas 繪製網格、出口與車子，逐步動畫呈現移動過程。
-- **移動軌跡箭頭**：每一步都以箭頭標示移動方向，完整呈現車子的行進路線。
-- **路徑圖片輸出**：模擬過程同步繪製到 Pillow 畫布，結束後輸出成 PNG 路徑圖，內容與畫面一致（網格、出口、箭頭、車子）。
-- **策略模式架構**：走法（策略）與模擬引擎完全解耦，新增走法不需要動到核心程式。
-- **可設定的稻田**：網格寬高、格子像素、車子大小、出口位置皆可自由設定。
-- **多出口支援**：可設定多個出口，車子會自動選擇曼哈頓距離最近的出口。
-- **距離計算**：直線移動計 `car_size` 格，斜向移動以 √2 加權（更貼近真實距離）。
-- **自動存檔**：模擬結束後自動輸出「逐步軌跡 log」「結果摘要」與「路徑圖片」三份檔案。
+- [Project Features](#-project-features)
+- [Screen Preview](#-screen-preview)
+- [Project Structure](#-project-structure)
+- [Environment Requirements & Installation](#-environment-requirements--installation)
+- [Quick Start](#-quick-start)
+- [Core Concepts](#-core-concepts)
+- [Built-in Movement Strategies](#-built-in-movement-strategies)
+- [How to Create a Custom Movement Strategy](#-how-to-create-a-custom-movement-strategy)
+- [Output Results Explanation](#-output-results-explanation)
+- [Configuration Parameters](#-configuration-parameters)
+- [License](#-license)
 
 ---
 
-## 🖼 畫面示意
+## ✨ Project Features
 
-執行後會出現一個視窗：
+- **Real-time Visualization**: Uses Tkinter Canvas to draw the grid, exits, and vehicle, presenting movement as step-by-step animation.
+- **Movement Trajectory Arrows**: Each step is marked with an arrow indicating direction, fully displaying the vehicle's path.
+- **Path Image Export**: The simulation is simultaneously drawn to a Pillow canvas and exported as a PNG path image upon completion, with content matching the display (grid, exits, arrows, vehicle).
+- **Strategy Pattern Architecture**: Movement strategies are completely decoupled from the simulation engine; adding new strategies requires no changes to core code.
+- **Configurable Field**: Grid width/height, cell pixels, vehicle size, and exit positions are all freely configurable.
+- **Multi-exit Support**: Multiple exits can be configured; the vehicle automatically selects the exit closest by Manhattan distance.
+- **Distance Calculation**: Straight-line movement adds `car_size` units; diagonal movement is weighted by √2 (more realistic).
+- **Auto-save**: Upon simulation completion, automatically exports step-by-step trajectory log, result summary, and path image.
 
-- 淺灰色格線＝稻田網格
-- 綠色方塊（標示「出口」）＝目標出口
-- 藍色方塊＝車子（3×3 大小）
-- 橘色箭頭＝車子的移動軌跡
-- 視窗上方文字＝目前走法名稱、累計移動距離
+---
+
+## 🖼 Screen Preview
+
+After execution, a window appears with:
+- Light gray grid lines = rice field grid
+- Green square (labeled "Exit") = target exit
+- Blue square = vehicle (3×3 size)
+- Orange arrows = vehicle's movement trajectory
+- Text at top of window = current strategy name, cumulative movement distance
 
 ```
-走法：spiral + dash | 總移動距離：xxx 格 (每次移動 3 格)
+Strategy: spiral + dash | Total Distance: xxx cells (3 cells per move)
 ┌─────────────────────────────┐
 │ · · · · · · · · · · · · · │
 │ · · · · · · · · · · · · · │
-│ · · · · · · · · ┌──┐ · · · │ ← 出口
+│ · · · · · · · · ┌──┐ · · · │ ← Exit
 │ · · · · · · · · └──┘ · · · │
-│ ┌──┐ · · · · · · · · · · · │ ← 車子
+│ ┌──┐ · · · · · · · · · · · │ ← Vehicle
 │ └──┘ · · · · · · · · · · · │
 └─────────────────────────────┘
 ```
 
 ---
 
-## 📂 專案結構
+## 📂 Project Structure
 
-```text
+```plaintext
 Rice_field_sim/
-├── build.sh                # 一鍵建立專案骨架的 shell 腳本
-├── revise.md               # 開發修訂紀錄
+├── build.sh # One-click shell script to create project skeleton
+├── revise.md # Development revision log
 └── RiceFieldSim/
-    ├── main.py             # 程式進入點（設定稻田、選擇走法、啟動模擬）
-    ├── README.md           # 環境建置說明
-    ├── requirements.txt     # 相依套件清單
-    ├── core/               # 核心模組（與走法無關的基礎設施）
+    ├── main.py # Program entry point (configure field, select strategy, start simulation)
+    ├── README.md # Environment setup instructions
+    ├── requirements.txt # Dependency list
+    ├── core/ # Core modules (infrastructure independent of strategies)
     │   ├── __init__.py
-    │   ├── grid.py         # Grid：稻田網格、座標轉換、出口計算
-    │   ├── car.py          # Car：車子狀態、移動與距離累計
-    │   └── simulator.py    # Simulator：Tkinter 視覺化、路徑繪製與模擬主迴圈
-    ├── strategies/         # 走法策略（可插拔）
+    │   ├── grid.py # Grid: field grid, coordinate conversion, exit calculation
+    │   ├── car.py # Car: vehicle state, movement, distance accumulation
+    │   └── simulator.py # Simulator: Tkinter visualization, path drawing, simulation main loop
+    ├── strategies/ # Movement strategies (pluggable)
     │   ├── __init__.py
-    │   ├── base.py         # MovementStrategy：策略抽象基底類別
-    │   └── spiral_dash.py  # SpiralDashStrategy：螺旋 + 衝刺走法
-    └── results/            # 模擬結果輸出資料夾
+    │   ├── base.py # MovementStrategy: abstract base class for strategies
+    │   └── spiral_dash.py # SpiralDashStrategy: spiral + dash movement strategy
+    └── results/ # Simulation results output folder
         ├── .gitkeep
-        └── picture/        # 路徑圖片（PNG）輸出資料夾
+        └── picture/ # Path images (PNG) output folder
 ```
 
 ---
 
-## 🛠 環境需求與安裝
+## 🛠 Environment Requirements & Installation
 
-- **Python 版本**：3.10.0
-- **虛擬環境名稱**：`RiceFieldSim`
-- **相依套件**：
-  - `tkinter`：即時視覺化（Python 標準函式庫內建，大多數發行版皆已內含）
-  - `pillow`：將模擬路徑輸出成 PNG 圖片
+- **Python Version**: 3.10.0
+- **Virtual Environment Name**: `RiceFieldSim`
+- **Dependencies**:
+  - `tkinter`: Real-time visualization (built-in Python standard library; included in most distributions)
+  - `pillow`: Export simulation path as PNG image
 
-### 使用 Conda / Mamba 建立環境
+### Creating Environment with Conda / Mamba
 
 ```bash
-# 使用 mamba（速度較快）或將 mamba 換成 conda
+# Use mamba (faster) or replace mamba with conda
 mamba create -n RiceFieldSim python=3.10.0
 conda activate RiceFieldSim
-
-# 安裝相依套件
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-`requirements.txt` 內容：
-
+**requirements.txt** contents:
 ```
 pillow
 ```
 
-若你的環境（例如某些 Linux 精簡版）缺少 tkinter，請依系統另行安裝，例如 Ubuntu / WSL：`sudo apt-get install python3-tk`。若 PNG 上的中文（例如「出口」）顯示為方框，請安裝中文字型：`sudo apt-get install fonts-noto-cjk`。
+If your environment (e.g., certain minimal Linux distributions) lacks tkinter, install it separately per your system. For example, Ubuntu / WSL:
+```bash
+sudo apt-get install python3-tk
+```
+
+If Chinese characters on PNG (e.g., "Exit") display as boxes, install Chinese fonts:
+```bash
+sudo apt-get install fonts-noto-cjk
+```
 
 ---
 
-## 🚀 快速開始
+## 🚀 Quick Start
 
-### 1. 取得專案
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kevinhuang09/Rice_field_sim.git
 cd Rice_field_sim
 ```
 
-### 2.（可選）用腳本重建骨架
+### 2. (Optional) Rebuild Skeleton with Script
 
-`build.sh` 可以一鍵建立整個資料夾與空白檔案骨架：
+`build.sh` can create the entire folder structure and blank file skeleton in one command:
 
 ```bash
-bash build.sh              # 預設建立名為 RiceFieldSim 的專案
-bash build.sh MyProject    # 或自訂專案名稱
+bash build.sh # Creates project named RiceFieldSim by default
+bash build.sh MyProject # Or customize the project name
 ```
 
-### 3. 執行模擬
+### 3. Run the Simulation
 
 ```bash
 cd RiceFieldSim
 python main.py
 ```
 
-### 4. 切換走法
+### 4. Switch Movement Strategy
 
-打開 `main.py`，在最底部切換要執行的走法：
+Open `main.py` and switch the strategy to execute at the bottom:
 
 ```python
 if __name__ == "__main__":
@@ -150,111 +155,113 @@ if __name__ == "__main__":
 
 ---
 
-## 🧠 核心概念說明
+## 🧠 Core Concepts
 
-### `core/grid.py` — 稻田網格 `Grid`
+### `core/grid.py` — Field Grid `Grid`
 
-負責描述稻田本身以及所有座標相關運算：
+Describes the field itself and all coordinate-related calculations:
 
-| 屬性 / 方法 | 說明 |
+| Property / Method | Description |
 |---|---|
-| `grid_width` / `grid_height` | 網格的寬與高（格數） |
-| `cell_pixel` | 每一格在畫面上的像素大小 |
-| `car_size` | 車子邊長（幾格），也是每次移動的步長 |
-| `offset` | 畫面邊界留白 |
-| `exits` | 出口清單（支援多個出口） |
-| `canvas_width` / `canvas_height` | 依網格自動計算的畫布尺寸 |
-| `max_x` / `max_y` | 車子左下角可到達的最大座標（`grid_width - car_size`） |
-| `nearest_exit(x, y)` | 回傳離目前位置**曼哈頓距離最近**的出口 |
-| `to_canvas_coords(gx, gy)` | 把網格座標轉換為 Tkinter 畫布像素座標（並做 Y 軸翻轉，讓原點在左下角） |
+| `grid_width` / `grid_height` | Grid width and height (in cells) |
+| `cell_pixel` | Pixel size of each cell on screen |
+| `car_size` | Vehicle side length (in cells); also the step size per move |
+| `offset` | Screen margin |
+| `exits` | List of exits (supports multiple) |
+| `canvas_width` / `canvas_height` | Canvas dimensions auto-calculated from grid |
+| `max_x` / `max_y` | Maximum coordinates reachable by vehicle's bottom-left corner (`grid_width - car_size`) |
+| `nearest_exit(x, y)` | Returns the exit **closest by Manhattan distance** to current position |
+| `to_canvas_coords(gx, gy)` | Converts grid coordinates to Tkinter canvas pixel coordinates (with Y-axis flip so origin is bottom-left) |
 
-### `core/car.py` — 車子 `Car`
+### `core/car.py` — Vehicle `Car`
 
-追蹤車子的位置與累計移動距離：
+Tracks vehicle position and cumulative movement distance:
 
-- `move_to(new_x, new_y)`：移動車子，並累計距離。
-- **直線移動**：距離加 `car_size` 格。
-- **斜向移動**（X、Y 同時改變）：距離以 `car_size × √2 ≈ car_size × 1.414` 計算。
-- `position`：回傳目前 `(x, y)` 座標。
+- `move_to(new_x, new_y)`: Move vehicle and accumulate distance.
+- **Straight-line movement**: Distance increases by `car_size` cells.
+- **Diagonal movement** (X and Y change simultaneously): Distance calculated as `car_size × √2 ≈ car_size × 1.414`.
+- `position`: Returns current `(x, y)` coordinates.
 
-### `core/simulator.py` — 模擬引擎 `Simulator`
+### `core/simulator.py` — Simulation Engine `Simulator`
 
-整個模擬的主控者，負責：
+The main controller of the entire simulation, responsible for:
 
-1. 建立 Tkinter 視窗、畫布，並同步建立 Pillow 畫布，繪製網格、出口與車子。
-2. 依 `delay_ms` 週期性呼叫 `_tick()`，每個 tick 讓策略走一步。
-3. 每一步以箭頭標示移動方向，同步繪製到畫面與 Pillow 畫布。
-4. 逐步在終端機印出、並蒐集每一步的軌跡 log。
-5. 判斷模擬是否結束（策略回傳 `False` 代表結束）。
-6. 結束後呼叫 `strategy.on_finish()`，並把軌跡 log、結果摘要與路徑圖片寫入 `results/`。
-
----
-
-## 🧭 內建走法策略
-
-所有走法都繼承自 `strategies/base.py` 的 `MovementStrategy` 抽象類別，必須實作 `step(self, grid, car)` 方法。
-
-### `SpiralDashStrategy`（`spiral_dash.py`）— 「螺旋 + 衝刺」
-
-名稱：`spiral + dash`
-
-分為兩個階段：
-
-1. **螺旋階段（spiral）**
-   - 車子沿著 `RIGHT → UP → LEFT → DOWN` 的順序繞圈前進。
-   - 優先以「大步（`car_size` 格）」前進；若剩餘空間不足一大步但仍有空間，則以「小步貼邊」補齊。
-   - 撞到邊界時**安全轉向**並**縮小可移動邊界**（螺旋向內收斂）。
-   - 轉向後立即嘗試在新方向走一步，避免原地空轉。
-   - 當螺旋收斂到再也走不動時，切換到衝刺階段。
-
-2. **衝刺階段（dash）**
-   - 直接朝**最近的出口**方向逼近，每步以 `car_size` 為步長向出口靠攏。
-   - 抵達出口座標後結束模擬。
+1. Creating Tkinter window and canvas, simultaneously creating Pillow canvas, drawing grid, exits, and vehicle.
+2. Periodically calling `_tick()` based on `delay_ms`, allowing the strategy to take one step per tick.
+3. Marking each step with an arrow indicating direction, synchronized to both screen and Pillow canvas.
+4. Progressively printing and collecting trajectory log for each step in terminal.
+5. Determining if simulation ends (strategy returning `False` indicates end).
+6. Upon completion, calling `strategy.on_finish()` and writing trajectory log, result summary, and path image to `results/`.
 
 ---
 
-## 🧩 如何自訂新的走法策略
+## 🧭 Built-in Movement Strategies
 
-只要三步就能加入你自己的走法：
+All strategies inherit from `MovementStrategy` abstract class in `strategies/base.py` and must implement the `step(self, grid, car)` method.
 
-**第 1 步**：在 `strategies/` 下新增一個檔案，例如 `my_strategy.py`：
+### `SpiralDashStrategy` (`spiral_dash.py`) — "Spiral + Dash"
+
+**Name**: `spiral + dash`
+
+Divided into two phases:
+
+#### 1. **Spiral Phase**
+
+- Vehicle moves in sequence: `RIGHT → UP → LEFT → DOWN`, spiraling inward.
+- Prioritizes moving in "large steps" (`car_size` cells); if remaining space is insufficient for a large step but space exists, fills with "small steps" along the edge.
+- When hitting boundary, **safely turns** and **shrinks the movable boundary** (spiral converges inward).
+- Immediately attempts one step in the new direction after turning, avoiding idle spinning.
+- When spiral converges and can no longer move, switches to dash phase.
+
+#### 2. **Dash Phase**
+
+- Directly approaches the **nearest exit**, moving toward it with `car_size` as step size each turn.
+- Ends simulation upon reaching exit coordinates.
+
+---
+
+## 🧩 How to Create a Custom Movement Strategy
+
+Just three steps to add your own strategy:
+
+**Step 1**: Create a new file in `strategies/`, e.g., `my_strategy.py`:
 
 ```python
 from strategies.base import MovementStrategy
 
 class MyStrategy(MovementStrategy):
     name = "my awesome strategy"
-
+    
     def __init__(self, grid):
-        # 在這裡初始化你需要的狀態
+        # Initialize any state you need here
         pass
-
+    
     def step(self, grid, car):
         """
-        每個 tick 會被呼叫一次，讓車子走一步。
-        回傳 True  -> 模擬繼續
-        回傳 False -> 模擬結束
+        Called once per tick to move the vehicle one step.
+        Return True -> simulation continues
+        Return False -> simulation ends
         """
         target_x, target_y = grid.nearest_exit(car.x, car.y)
-        # ... 你的移動邏輯 ...
+        # ... your movement logic ...
         car.move_to(new_x, new_y)
         if (car.x, car.y) == (target_x, target_y):
             return False
         return True
 ```
 
-**第 2 步**：在 `main.py` 匯入並登錄到 `STRATEGY_REGISTRY`：
+**Step 2**: Import and register in `main.py` to `STRATEGY_REGISTRY`:
 
 ```python
 from strategies.my_strategy import MyStrategy
 
 STRATEGY_REGISTRY = {
     "spiral_dash": lambda grid: SpiralDashStrategy(grid),
-    "my_strategy": lambda grid: MyStrategy(grid),   # ← 新增這行
+    "my_strategy": lambda grid: MyStrategy(grid),  # ← Add this line
 }
 ```
 
-**第 3 步**：在 `main.py` 底部呼叫：
+**Step 3**: Call at the bottom of `main.py`:
 
 ```python
 if __name__ == "__main__":
@@ -263,67 +270,67 @@ if __name__ == "__main__":
 
 ---
 
-## 📄 輸出結果說明
+## 📄 Output Results Explanation
 
-每次模擬結束後，`Simulator` 會在 `results/` 資料夾產生**三份輸出**（檔名含時間戳與走法名稱）：
+After each simulation completes, `Simulator` generates **three outputs** in the `results/` folder (filenames include timestamp and strategy name):
 
-1. **逐步軌跡 log**：`results/YYYYMMDD_HHMMSS_<走法>_log.txt`
+### 1. **Step-by-step Trajectory Log**: `results/YYYYMMDD_HHMMSS_<strategy>_log.txt`
 
 ```
-走法：spiral + dash
-時間：20260706_183814
+Strategy: spiral + dash
+Time: 20260706_183814
 ========================================
-step 1 | 座標 ( 3, 0) | 累計距離 3 格
-step 2 | 座標 ( 6, 0) | 累計距離 6 格
+step 1 | Position ( 3, 0) | Cumulative Distance 3 cells
+step 2 | Position ( 6, 0) | Cumulative Distance 6 cells
 ...
 ```
 
-2. **結果摘要**：`results/YYYYMMDD_HHMMSS_<走法>_summary.txt`
+### 2. **Result Summary**: `results/YYYYMMDD_HHMMSS_<strategy>_summary.txt`
 
 ```
-==== 模擬結果摘要 ====
-走法名稱   : spiral + dash
-總步數     : 42
-總移動距離 : 168 格
-最終座標   : (27, 27)
-是否抵達出口: 是
+==== Simulation Result Summary ====
+Strategy Name : spiral + dash
+Total Steps : 42
+Total Movement Distance : 168 cells
+Final Position : (27, 27)
+Reached Exit: Yes
 ```
 
-3. **路徑圖片**：`results/picture/YYYYMMDD_HHMMSS_<走法>.png`
+### 3. **Path Image**: `results/picture/YYYYMMDD_HHMMSS_<strategy>.png`
 
-   完整移動路徑圖，內容與 Tkinter 畫面一致（網格、出口、移動箭頭、車子）。
+Complete movement path image with content matching Tkinter display (grid, exits, movement arrows, vehicle).
 
 ---
 
-## ⚙️ 設定參數說明
+## ⚙️ Configuration Parameters
 
-在 `main.py` 中透過 `Grid(...)` 與 `Simulator(...)` 調整模擬設定：
+Adjust simulation settings in `main.py` via `Grid(...)` and `Simulator(...)`:
 
 ```python
 grid = Grid(
-    grid_width=30,        # 網格寬（格數）
-    grid_height=32,       # 網格高（格數）
-    cell_pixel=20,        # 每格像素
-    car_size=3,           # 車子邊長 / 步長
-    offset=10,            # 畫面留白
-    exits=[(27, 27)]      # 出口座標（可多個）
+    grid_width=30,      # Grid width (in cells)
+    grid_height=32,     # Grid height (in cells)
+    cell_pixel=20,      # Pixels per cell
+    car_size=3,         # Vehicle side length / step size
+    offset=10,          # Screen margin
+    exits=[(27, 27)]    # Exit coordinates (can be multiple)
 )
 
 sim = Simulator(
     root,
     strategy=strategy,
     grid=grid,
-    delay_ms=100,         # 每步之間的動畫延遲（毫秒），越小動得越快
-    results_dir="results" # 結果輸出資料夾
+    delay_ms=100,       # Animation delay between steps (milliseconds); smaller = faster
+    results_dir="results"  # Results output folder
 )
 ```
 
 ---
 
-## 📜 授權
+## 📜 License
 
-本專案未指定授權條款（License）。在著作權人另行授權之前，保留所有權利。
+This project does not specify a license. All rights are reserved until the copyright holder provides further authorization.
 
 ---
 
-> 由 kevinhuang09 開發 · Rice Field Sim 🌾
+> Developed by kevinhuang09 · Rice Field Sim 🌾
